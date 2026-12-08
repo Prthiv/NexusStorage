@@ -1,8 +1,12 @@
 # -*- mode: python ; coding: utf-8 -*-
+"""PyInstaller spec — paths are relative to this file, so any clone can build."""
 
+import os
+
+HERE = os.path.abspath(SPECPATH)
 
 a = Analysis(
-    ['D:/storage/nexus/run.py'],
+    [os.path.join(HERE, 'run.py')],
     pathex=[],
     binaries=[],
     datas=[],
@@ -35,5 +39,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon=['D:/storage/nexus/assets/nexus.ico'],
+    icon=os.path.join(HERE, 'assets', 'nexus.ico'),
 )
