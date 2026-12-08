@@ -73,6 +73,23 @@ always see what went and when.
 - **No account. No telemetry. No uploads.** Your index lives in a local SQLite
   file; your key only ever goes to the endpoint you configured.
 
+## Want a free AI to plug into NexusStorage?
+
+NexusStorage works fully offline for everyday questions, but free-form chat
+needs an OpenAI-compatible endpoint. If you don't have one, our sister project
+**drvstal** turns a free Kaggle notebook (2× T4 GPUs) into a free, private AI
+you can point NexusStorage at — no cloud bill, no account, your data stays
+yours:
+
+- **[drvstal — free AI coding API on Kaggle](https://github.com/Prthiv/drvstal)**
+- Direct notebook: https://www.kaggle.com/code/parthivsm/devstral
+- Model: Devstral Small 2 (24B) — SWE-bench ~68%, 65k context, vision, Apache 2.0
+- Cost: $0 on Kaggle's free GPU quota
+
+In NexusStorage **Settings**, set Base URL to your drvstal tunnel URL
+(`https://<tunnel>.trycloudflare.com/v1`), paste the printed API token as the
+key, and model `devstral-small-2:latest`.
+
 ## Install (30 seconds)
 
 1. **[Download the latest `NexusStorage.exe`](https://github.com/Prthiv/NexusStorage/releases/latest)**
@@ -138,4 +155,4 @@ MIT — do what you like with it.
 **Keywords:** AI storage manager · AI disk cleaner · chat with your disk ·
 Windows disk space analyzer · find large files · free up disk space · junk file
 cleaner · local AI assistant · PySide6 desktop app · alternative to TreeSize and
-WinDirStat
+WinDirStat · free AI · Kaggle GPU · Devstral · OpenAI-compatible API
