@@ -1,116 +1,116 @@
-# NexusStorage
+# NexusStorage — let your local AI manage your storage
 
-**A chat-first disk storage assistant for Windows.** It is a native desktop
-application — no browser, no web page, no server. You open it and talk to it:
-"what's eating my D: drive", "show me big files", "clean up temp files". The app
-indexes the drive in the background and answers with real numbers from your
-actual disk.
+> **Your disk finally talks to you.**
+> Ask it what's eating your space — and watch it clean up, safely.
 
-![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-2b2b33)
-![ui](https://img.shields.io/badge/UI-PySide6%20(Qt)-7c8cff)
+[![Download](https://img.shields.io/badge/⬇%20Download-NexusStorage.exe-7c8cff?style=for-the-badge)](https://github.com/Prthiv/NexusStorage/releases/latest)
+[![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-2b2b33?style=for-the-badge)](https://github.com/Prthiv/NexusStorage/releases/latest)
+[![License](https://img.shields.io/badge/License-MIT-4fe3c1?style=for-the-badge)](#license)
+
+**NexusStorage is an AI storage manager for Windows.** Not another wall of
+numbers you have to decode — a conversation. You type *"what's eating my C:
+drive?"* and it answers with the real folders, the real sizes, and a one-click
+way to fix it. It is a **native desktop app** (no browser, no web page, no
+account, no cloud upload). Your disk stays on your machine, and the AI runs
+local-first.
+
+![NexusStorage AI storage assistant chat interface](docs/nexus-chat.png)
 
 ---
 
-## Why not just use Explorer or TreeSize?
+## Talk to your SSD. It answers.
 
-Three things most storage tools get wrong:
+Most storage tools hand you a treemap and wish you luck. NexusStorage is built
+the other way around: **the chat is the app**, and everything else is a tool it
+can use on your behalf.
 
-1. **Allocated vs logical size.** Sparse VM disks and compressed files report a
-   huge logical size while occupying a fraction of it. Every number here is the
-   *on-disk* size — what you actually get back when you delete something.
-2. **Hardlinks counted once.** Windows `WinSxS`, Docker sandboxes and npm caches
-   hold many paths pointing at the same bytes. Deleting one path frees nothing.
-   The index dedupes by volume + inode.
-3. **"What frees what".** Ollama models share layers, HuggingFace repos share
-   blobs. Deleting one shared model frees **0 bytes**, and the app says so
-   instead of lying to you.
+Just say it:
 
-## How it works
+| You say | It does |
+| --- | --- |
+| *"what's eating my C: drive?"* | indexes the drive, shows the heaviest folders |
+| *"find large files"* | ranks everything over 500 MB, biggest first |
+| *"clean up junk"* | measures 49 cleanup categories and builds a plan |
+| *"how much is the Android emulator using?"* | answers from the index, not a guess |
+| *"scan all drives"* | one index across every drive, live progress |
 
-There is no dashboard to learn and no scan button to hunt for. The window is a
-conversation:
+No menu hunting. No "where do I click to scan?" — **it indexes the moment it
+needs to**, while you're still reading its reply.
 
-- **Ask anything.** "what's taking space on C:", "largest files", "how much is
-  the Android emulator using", "junk on D:".
-- **It indexes when it needs to.** If a drive has not been indexed yet, the app
-  starts reading it automatically, shows live file/byte progress in the thread,
-  and then answers the question you asked. You never plan a scan.
-- **Answers arrive as cards, not walls of text.** A scan ends with "where the
-  space goes" bars; large files become a ranked list; cleanup becomes a
-  checkbox plan inside the chat.
-- **Offline by default.** The common questions are answered locally with no API
-  key at all. Add a provider only if you want free-form conversation.
+![NexusStorage large file finder showing the biggest files on the disk](docs/nexus-large-files.png)
 
-## Features
+## Why it's better than a disk space analyzer
 
-- **Chat-first UI** — one conversation, one collapsible sidebar. The sidebar
-  shows every drive with a live space meter; click one and it gets indexed and
-  summarised. `Ctrl+N` starts fresh, `Ctrl+B` toggles the sidebar.
-- **49 measured cleanup categories** — temp files, Windows Update cache,
-  pip/uv/npm/bun/gradle/go caches, browser caches, crash dumps, thumbnails,
-  HuggingFace repos, Android emulator images, Ollama models, Docker disks. Each
-  item is tagged `safe` / `review` / `risky` / `info`.
-- **Plan → dry run → confirm → delete.** You always see exact paths and the byte
-  total before anything happens, then tick a box to unlock the button.
-- **Journal.** Every deletion is appended to `actions.jsonl` with path, bytes,
-  timestamp and result.
-- **Bring your own provider.** OpenAI, Groq, OpenRouter, Together, DeepSeek,
-  Mistral, Fireworks, xAI, Cerebras, or any OpenAI-compatible endpoint. Base
-  URL, API key and model are editable from the gear icon.
-- **Fast and native.** Qt widgets, no Electron, no Chromium. The window opens in
-  well under a second and the animated backdrop is a cached pixmap, so it costs
-  almost nothing.
+Three things every other tool gets wrong, and this one doesn't:
 
-## Install
+- **Sparse and virtual disks don't lie to you.** VirtualBox, VMware and Android
+  images report huge *logical* sizes while occupying a fraction on disk. Every
+  number here is the **real on-disk size** — what you actually get back.
+- **Hardlinks are counted once.** `WinSxS`, Docker layers and npm caches have a
+  thousand paths pointing at the same bytes. Deleting one frees nothing. The
+  index knows.
+- **It tells you what frees what.** Shared model layers and HuggingFace blobs?
+  Deleting the copy frees **0 bytes**, and it says so instead of pretending.
 
-Download the latest `NexusStorage-x.y.z.exe` from the
-[Releases](https://github.com/Prthiv/NexusStorage/releases) page and run it.
-Single file, no installer, no Python required.
+## Cleanup that never surprises you
 
-The executable is unsigned, so the first launch may show a SmartScreen prompt —
-choose **More info → Run anyway**.
+49 measured categories — temp files, Windows Update cache, pip / uv / npm / bun /
+gradle / go caches, browser caches, crash dumps, thumbnails, HuggingFace repos,
+Android emulator images, Docker disks — each tagged **safe**, **review**,
+**risky** or **info**.
 
-Requirements: Windows 10/11, 64-bit.
+Nothing is deleted until you see the exact paths, the exact byte total, tick the
+box, and press the button. Every deletion is written to a journal, so you can
+always see what went and when.
 
-## Run from source
+## Your space, on your machine
+
+- **Works with no API key.** The everyday questions — biggest files, what's
+  using space, clean my temp files — are answered offline, locally, instantly.
+- **Bring your own model** if you want free-form chat: OpenAI, Groq, OpenRouter,
+  Together, DeepSeek, Mistral, Fireworks, xAI, Cerebras, or any
+  OpenAI-compatible endpoint. Base URL, key and model are editable in Settings.
+- **No account. No telemetry. No uploads.** Your index lives in a local SQLite
+  file; your key only ever goes to the endpoint you configured.
+
+## Install (30 seconds)
+
+1. **[Download the latest `NexusStorage.exe`](https://github.com/Prthiv/NexusStorage/releases/latest)**
+2. Run it. That's it — single file, no installer, no Python.
+
+Windows may show a SmartScreen prompt because the build is unsigned:
+**More info → Run anyway**.
+
+**Requirements:** Windows 10 or 11, 64-bit.
+
+## Build from source
 
 ```bash
 pip install -r requirements.txt
-python run.py
+python run.py          # run it
+python build.py        # package dist\NexusStorage.exe
 ```
-
-## Build the executable
-
-```bash
-python build.py
-```
-
-Produces `dist\NexusStorage.exe` — one file, no console window.
 
 ## Where your data lives
 
 | What | Path |
 | --- | --- |
-| Database (index + settings) | `%LOCALAPPDATA%\NexusStorage\nexus.db` |
+| Index + settings | `%LOCALAPPDATA%\NexusStorage\nexus.db` |
 | Deletion journal | `%LOCALAPPDATA%\NexusStorage\actions.jsonl` |
 | Crash log | `%LOCALAPPDATA%\NexusStorage\app.log` |
 
-Your API key is stored in that local SQLite file and is only ever sent to the
-base URL you configure.
-
 ## Safety rules
 
-These are hard-coded in the executor, not suggestions. No command from the chat
-can override them:
+Hard-coded in the executor — no command can override them:
 
 - drive roots, `C:\Windows`, `C:\Program Files*`, `C:\ProgramData`, `C:\Users`
 - `Documents`, `Desktop`, `Pictures`, `Music`, `Videos`, `OneDrive`
 - `.git`, `.ssh`, `.gnupg`, `System Volume Information`, `$Recycle.Bin`
-- any path that is a *parent* of a protected path
-- reparse points (junctions / symlinks) are never traversed or deleted
+- anything that is a *parent* of a protected path
+- junctions and symlinks are never followed or deleted
 
-Commands that need elevation (`powercfg /h off`, `dism`, `vssadmin`) run as
-normal commands and report the permission error if the app is not elevated.
+Elevated commands (`powercfg /h off`, `dism`, `vssadmin`) simply report the
+permission error if the app isn't running as administrator.
 
 ## Project layout
 
@@ -119,7 +119,7 @@ normal commands and report the permission error if the app is not elevated.
 | `run.py` | entry point |
 | `nexus/store.py` | SQLite schema, queries, journal |
 | `nexus/scan.py` | indexer (allocated size, hardlinks, reparse-point safe) |
-| `nexus/junk.py` | junk catalog + Ollama/HF/Android/Docker adapters |
+| `nexus/junk.py` | junk catalog + Ollama / HuggingFace / Android / Docker adapters |
 | `nexus/plan.py` | plan building, dry run, guarded executor |
 | `nexus/ai.py` | provider config, streaming client, local answering |
 | `nexus/ui/theme.py` | colours, sizes and stylesheet |
@@ -131,8 +131,11 @@ normal commands and report the permission error if the app is not elevated.
 
 ## License
 
-MIT
+MIT — do what you like with it.
 
 ---
 
-Built by [Prthiv](https://github.com/Prthiv).
+**Keywords:** AI storage manager · AI disk cleaner · chat with your disk ·
+Windows disk space analyzer · find large files · free up disk space · junk file
+cleaner · local AI assistant · PySide6 desktop app · alternative to TreeSize and
+WinDirStat
